@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.edusphere.sms.controller.SettingsController"
+      spacing="14">
+
+    <Label text="System Settings" styleClass="app-title"/>
+
+    <Label fx:id="demoNoticeLabel"
+           text="Read-only in Demo Mode: Demo admin cannot alter global system settings."
+           styleClass="error-label"/>
+
+    <VBox styleClass="card" spacing="12">
+        <GridPane hgap="12" vgap="10">
+            <Label text="Institution Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="institutionField" prefWidth="340" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Attendance Alert Threshold (%):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="attendanceThresholdField" prefWidth="120" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Max Failed Login Attempts:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="maxAttemptsField" prefWidth="120" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        </GridPane>
+    </VBox>
+
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="Grading Scale" styleClass="card-title"/>
+        <TableView fx:id="gradingTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="gradeCol" text="Grade" prefWidth="120"/>
+                <TableColumn fx:id="minPctCol" text="Min %" prefWidth="120"/>
+                <TableColumn fx:id="maxPctCol" text="Max %" prefWidth="120"/>
+                <TableColumn fx:id="gpCol" text="Grade Point" prefWidth="120"/>
+            </columns>
+        </TableView>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <TextField fx:id="gradeInput" promptText="Grade (e.g. A+)" prefWidth="110"/>
+            <TextField fx:id="minPctInput" promptText="Min %" prefWidth="90"/>
+            <TextField fx:id="maxPctInput" promptText="Max %" prefWidth="90"/>
+            <TextField fx:id="gpInput" promptText="GPA" prefWidth="90"/>
+            <Button text="Add Rule" onAction="#handleAddGradeRule" styleClass="secondary-button"/>
+            <Button text="Remove Selected" onAction="#handleRemoveGradeRule" styleClass="danger-button"/>
+        </HBox>
+    </VBox>
+
+    <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+    <Button fx:id="saveSettingsButton" text="Save System Settings" onAction="#handleSaveSettings" styleClass="primary-button"/>
+</VBox>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.edusphere.sms.controller.LoginController">
+
+    <top>
+        <VBox spacing="8">
+            <HBox alignment="CENTER_RIGHT" styleClass="topbar" spacing="12">
+                <padding><Insets top="12" right="24" bottom="12" left="24"/></padding>
+                <Label text="EduSphere Student Management System" styleClass="card-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="themeToggleButton" text="Dark Mode" onAction="#handleToggleTheme" styleClass="secondary-button"/>
+            </HBox>
+            <HBox fx:id="dbErrorBanner" alignment="CENTER_LEFT" spacing="12" styleClass="alert-banner">
+                <VBox.margin><Insets top="8" right="24" bottom="0" left="24"/></VBox.margin>
+                <Label fx:id="dbErrorLabel" text="Unable to reach database." styleClass="error-label" HBox.hgrow="ALWAYS"/>
+                <Button text="Retry Connection" onAction="#handleRetryDatabase" styleClass="secondary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox alignment="CENTER" spacing="28">
+            <padding><Insets top="32" right="32" bottom="32" left="32"/></padding>
+
+            <!-- Standard Sign-In Card -->
+            <VBox spacing="14" styleClass="card" prefWidth="400" maxHeight="440">
+                <Label text="Sign In" styleClass="app-title"/>
+                <Label text="Access your Admin, Teacher, or Student workspace." styleClass="muted-text"/>
+
+                <VBox spacing="6">
+                    <Label text="Username"/>
+                    <TextField fx:id="usernameField" promptText="Enter username"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Password"/>
+                    <PasswordField fx:id="passwordField" promptText="Enter password" onAction="#handleLogin"/>
+                </VBox>
+
+                <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Button text="Sign In" onAction="#handleLogin" styleClass="primary-button" defaultButton="true" prefWidth="140"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Hyperlink text="Forgot Password?" onAction="#handleForgotPassword"/>
+                </HBox>
+            </VBox>
+
+            <!-- Try Demo Panel -->
+            <VBox fx:id="tryDemoPanel" spacing="12" styleClass="card" prefWidth="360" maxHeight="440">
+                <Label text="Try Demo" styleClass="section-title"/>
+                <Label text="Explore EduSphere instantly with pre-loaded data. Demo sessions expire after 30 minutes."
+                       styleClass="muted-text" wrapText="true"/>
+
+                <Separator/>
+
+                <Button text="Login as Admin" onAction="#handleDemoAdmin" styleClass="primary-button" maxWidth="Infinity"/>
+                <Label text="demo.admin / Admin@123" styleClass="muted-text"/>
+
+                <Button text="Login as Teacher" onAction="#handleDemoTeacher" styleClass="secondary-button" maxWidth="Infinity"/>
+                <Label text="demo.teacher / Teacher@123  (2 classes, 16 students)" styleClass="muted-text"/>
+
+                <Button text="Login as Student" onAction="#handleDemoStudent" styleClass="secondary-button" maxWidth="Infinity"/>
+                <Label text="demo.student / Student@123  (Attendance, Marks, Fees)" styleClass="muted-text"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

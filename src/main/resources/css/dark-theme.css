@@ -1,0 +1,82 @@
+/* Dark Mode Palette */
+
+.root {
+    -fx-base: #0f172a;
+    -fx-background: #0b1120;
+    -fx-control-inner-background: #1e293b;
+    -fx-text-background-color: #f1f5f9;
+}
+
+.label {
+    -fx-text-fill: #f1f5f9;
+}
+
+.muted-text {
+    -fx-text-fill: #94a3b8;
+}
+
+.topbar {
+    -fx-background-color: #111827;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+.sidebar {
+    -fx-background-color: #111827;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 1 0 0;
+}
+
+.card {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.nav-button {
+    -fx-text-fill: #cbd5e1;
+}
+
+.nav-button:hover {
+    -fx-background-color: #1e3a8a;
+    -fx-text-fill: #ffffff;
+}
+
+.nav-button-active {
+    -fx-background-color: #1d4ed8;
+    -fx-text-fill: #ffffff;
+}
+
+.primary-button {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: #ffffff;
+}
+
+.primary-button:hover {
+    -fx-background-color: #2563eb;
+}
+
+.secondary-button {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+    -fx-text-fill: #e2e8f0;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #334155;
+}
+
+.alert-banner {
+    -fx-background-color: #450a0a;
+    -fx-border-color: #991b1b;
+}
+
+.text-field, .password-field, .combo-box, .date-picker, .text-area {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #475569;
+    -fx-text-fill: #f8fafc;
+}
+
+.table-view {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}

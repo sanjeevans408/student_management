@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.edusphere.sms.controller.AcademicsController"
+      spacing="14">
+
+    <Label text="Academics &amp; Curriculum" styleClass="app-title"/>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Classes / Sections">
+            <VBox spacing="10" style="-fx-padding: 12 0 0 0;">
+                <HBox fx:id="classAdminBar" spacing="10">
+                    <Button text="+ Add Class" onAction="#handleAddClass" styleClass="primary-button"/>
+                    <Button text="Delete Class" onAction="#handleDeleteClass" styleClass="danger-button"/>
+                </HBox>
+                <TableView fx:id="classTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="classNameCol" text="Class" prefWidth="120"/>
+                        <TableColumn fx:id="classCourseCol" text="Course" prefWidth="220"/>
+                        <TableColumn fx:id="classYearCol" text="Academic Year" prefWidth="130"/>
+                        <TableColumn fx:id="classSemCol" text="Semester" prefWidth="90"/>
+                        <TableColumn fx:id="classTeacherCol" text="Class Teacher" prefWidth="180"/>
+                        <TableColumn fx:id="classCapCol" text="Capacity" prefWidth="90"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <Tab text="Departments">
+            <VBox spacing="10" style="-fx-padding: 12 0 0 0;">
+                <HBox fx:id="deptAdminBar" spacing="10">
+                    <Button text="+ Add Department" onAction="#handleAddDepartment" styleClass="primary-button"/>
+                    <Button text="Edit Department" onAction="#handleEditDepartment" styleClass="secondary-button"/>
+                    <Button text="Delete Department" onAction="#handleDeleteDepartment" styleClass="danger-button"/>
+                </HBox>
+                <TableView fx:id="deptTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="deptCodeCol" text="Code" prefWidth="110"/>
+                        <TableColumn fx:id="deptNameCol" text="Department Name" prefWidth="260"/>
+                        <TableColumn fx:id="deptDescCol" text="Description" prefWidth="420"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <Tab text="Courses">
+            <VBox spacing="10" style="-fx-padding: 12 0 0 0;">
+                <HBox fx:id="courseAdminBar" spacing="10">
+                    <Button text="+ Add Course" onAction="#handleAddCourse" styleClass="primary-button"/>
+                    <Button text="Delete Course" onAction="#handleDeleteCourse" styleClass="danger-button"/>
+                </HBox>
+                <TableView fx:id="courseTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="courseCodeCol" text="Code" prefWidth="120"/>
+                        <TableColumn fx:id="courseNameCol" text="Course Name" prefWidth="260"/>
+                        <TableColumn fx:id="courseDeptCol" text="Department" prefWidth="220"/>
+                        <TableColumn fx:id="courseSemCol" text="Semesters" prefWidth="100"/>
+                        <TableColumn fx:id="courseCredCol" text="Credits" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <Tab text="Subjects">
+            <VBox spacing="10" style="-fx-padding: 12 0 0 0;">
+                <HBox fx:id="subjectAdminBar" spacing="10">
+                    <Button text="+ Add Subject" onAction="#handleAddSubject" styleClass="primary-button"/>
+                    <Button text="Delete Subject" onAction="#handleDeleteSubject" styleClass="danger-button"/>
+                </HBox>
+                <TableView fx:id="subjectTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="subCodeCol" text="Code" prefWidth="100"/>
+                        <TableColumn fx:id="subNameCol" text="Subject Name" prefWidth="240"/>
+                        <TableColumn fx:id="subCourseCol" text="Course" prefWidth="210"/>
+                        <TableColumn fx:id="subSemCol" text="Sem" prefWidth="70"/>
+                        <TableColumn fx:id="subCredCol" text="Credits" prefWidth="80"/>
+                        <TableColumn fx:id="subTeacherCol" text="Assigned Teacher" prefWidth="200"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <Tab text="Academic Years">
+            <VBox spacing="10" style="-fx-padding: 12 0 0 0;">
+                <HBox spacing="10">
+                    <Button fx:id="addYearButton" text="+ Add Academic Year" onAction="#handleAddAcademicYear" styleClass="primary-button"/>
+                </HBox>
+                <TableView fx:id="yearTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="yearNameCol" text="Academic Year" prefWidth="180"/>
+                        <TableColumn fx:id="yearStartCol" text="Start Date" prefWidth="150"/>
+                        <TableColumn fx:id="yearEndCol" text="End Date" prefWidth="150"/>
+                        <TableColumn fx:id="yearCurrentCol" text="Status" prefWidth="130"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

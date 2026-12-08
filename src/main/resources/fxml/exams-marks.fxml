@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.edusphere.sms.controller.ExamsMarksController"
+      spacing="14">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Exams, Marks &amp; Report Cards" styleClass="app-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="createExamButton" text="+ Create Exam" onAction="#handleCreateExam" styleClass="primary-button"/>
+        <Button fx:id="downloadReportCardButton" text="Download Report Card (PDF)" onAction="#handleDownloadReportCard" styleClass="primary-button"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card">
+        <Label text="Exam:"/>
+        <ComboBox fx:id="examCombo" prefWidth="250" onAction="#handleExamChanged"/>
+        <Label text="Subject:"/>
+        <ComboBox fx:id="subjectCombo" prefWidth="220" onAction="#handleFilterChanged"/>
+        <ComboBox fx:id="studentFilterCombo" prefWidth="190" onAction="#handleFilterChanged"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="studentGpaSummaryLabel" styleClass="card-title"/>
+    </HBox>
+
+    <HBox fx:id="marksEntryControls" spacing="10" alignment="CENTER_LEFT" styleClass="card">
+        <Label text="Store Mark:"/>
+        <ComboBox fx:id="entryStudentCombo" prefWidth="230"/>
+        <TextField fx:id="entryScoreField" promptText="Score" prefWidth="90"/>
+        <TextField fx:id="entryRemarksField" promptText="Remarks" prefWidth="220"/>
+        <Button text="Save Mark" onAction="#handleSaveMark" styleClass="primary-button"/>
+    </HBox>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Marks &amp; Grades">
+            <TableView fx:id="marksTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="markStudentCol" text="Student" prefWidth="220"/>
+                    <TableColumn fx:id="markSubjectCol" text="Subject" prefWidth="220"/>
+                    <TableColumn fx:id="markObtainedCol" text="Obtained" prefWidth="100"/>
+                    <TableColumn fx:id="markMaxCol" text="Max" prefWidth="80"/>
+                    <TableColumn fx:id="markPctCol" text="%" prefWidth="80"/>
+                    <TableColumn fx:id="markGradeCol" text="Grade" prefWidth="80"/>
+                    <TableColumn fx:id="markGpCol" text="GPA" prefWidth="80"/>
+                </columns>
+            </TableView>
+        </Tab>
+        <Tab text="Class Rank List">
+            <TableView fx:id="rankTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="rankCol" text="Rank" prefWidth="80"/>
+                    <TableColumn fx:id="rankRollCol" text="Roll No" prefWidth="140"/>
+                    <TableColumn fx:id="rankNameCol" text="Student Name" prefWidth="240"/>
+                    <TableColumn fx:id="rankTotalCol" text="Total Marks" prefWidth="130"/>
+                    <TableColumn fx:id="rankPctCol" text="Overall %" prefWidth="120"/>
+                    <TableColumn fx:id="rankGpaCol" text="GPA" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </Tab>
+    </TabPane>
+</VBox>

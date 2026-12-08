@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Pagination?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.edusphere.sms.controller.UsersController"
+      spacing="14">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="User Accounts &amp; Security" styleClass="app-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="resetDemoDataButton" text="Reset Demo Data" onAction="#handleResetDemoData" styleClass="danger-button"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card">
+        <TextField fx:id="searchField" promptText="Search username, full name, email..." prefWidth="260" onAction="#handleSearch"/>
+        <ComboBox fx:id="roleFilterCombo" prefWidth="150" onAction="#handleSearch"/>
+        <Button text="Search" onAction="#handleSearch" styleClass="secondary-button"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusMessageLabel" styleClass="muted-text"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="+ Create User" onAction="#handleCreateUser" styleClass="primary-button"/>
+        <Button text="Activate / Deactivate" onAction="#handleToggleActive" styleClass="secondary-button"/>
+        <Button text="Unlock Account" onAction="#handleUnlock" styleClass="secondary-button"/>
+        <Button text="Reset Password" onAction="#handleResetPassword" styleClass="secondary-button"/>
+        <Button text="Delete User" onAction="#handleDeleteUser" styleClass="danger-button"/>
+    </HBox>
+
+    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="usernameCol" text="Username" prefWidth="190"/>
+            <TableColumn fx:id="fullNameCol" text="Full Name" prefWidth="200"/>
+            <TableColumn fx:id="emailCol" text="Email" prefWidth="220"/>
+            <TableColumn fx:id="roleCol" text="Role" prefWidth="100"/>
+            <TableColumn fx:id="statusCol" text="Status" prefWidth="100"/>
+            <TableColumn fx:id="lastLoginCol" text="Last Login" prefWidth="160"/>
+        </columns>
+    </TableView>
+
+    <Pagination fx:id="pagination" maxPageIndicatorCount="7"/>
+</VBox>

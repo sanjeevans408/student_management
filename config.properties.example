@@ -1,0 +1,17 @@
+# MongoDB Atlas Connection Configuration
+# Copy this file to config.properties and replace with your Atlas credentials.
+# Never commit config.properties to version control.
+# Environment variables (MONGO_URI, MONGO_DATABASE, DEMO_ENABLED) override these values.
+
+mongodb.uri=mongodb+srv://<username>:<password>@<cluster-url>/?retryWrites=true&w=majority&appName=EduSphereSMS
+mongodb.database=student_management
+mongodb.connect.timeout.ms=10000
+mongodb.server.selection.timeout.ms=10000
+
+# Demo Mode Settings
+demo.enabled=true
+demo.session.ttl.minutes=30
+
+# Application Defaults
+app.name=EduSphere Student Management System
+app.default.theme=light

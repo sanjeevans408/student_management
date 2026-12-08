@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.edusphere.sms.controller.ReportsController"
+      spacing="16">
+
+    <Label text="Reports &amp; Data Export" styleClass="app-title"/>
+
+    <VBox styleClass="card" spacing="16" maxWidth="640">
+        <Label text="Generate and export institutional or class-level reports in PDF, Excel (.xlsx), or CSV format."
+               styleClass="muted-text" wrapText="true"/>
+
+        <GridPane hgap="12" vgap="12">
+            <Label text="Report Type:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="reportTypeCombo" prefWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Class Filter:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="classFilterCombo" prefWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Exam (for Marks):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <ComboBox fx:id="examFilterCombo" prefWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        </GridPane>
+
+        <HBox spacing="12">
+            <Button text="Export PDF" onAction="#handleExportPdf" styleClass="primary-button"/>
+            <Button text="Export Excel (.xlsx)" onAction="#handleExportExcel" styleClass="secondary-button"/>
+            <Button text="Export CSV" onAction="#handleExportCsv" styleClass="secondary-button"/>
+        </HBox>
+
+        <Label fx:id="statusLabel" styleClass="muted-text" wrapText="true"/>
+    </VBox>
+</VBox>

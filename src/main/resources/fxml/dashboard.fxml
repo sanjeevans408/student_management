@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.edusphere.sms.controller.DashboardController"
+            fitToWidth="true" style="-fx-background-color: transparent;">
+    <VBox spacing="16">
+        <VBox spacing="2">
+            <Label fx:id="welcomeLabel" text="Dashboard" styleClass="app-title"/>
+            <Label fx:id="roleSubtitleLabel" text="" styleClass="muted-text"/>
+        </VBox>
+
+        <!-- Role-Specific KPI Row -->
+        <HBox spacing="14">
+            <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="kpi1Title" text="KPI 1" styleClass="muted-text"/>
+                <Label fx:id="kpi1Value" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="kpi2Title" text="KPI 2" styleClass="muted-text"/>
+                <Label fx:id="kpi2Value" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="kpi3Title" text="KPI 3" styleClass="muted-text"/>
+                <Label fx:id="kpi3Value" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="kpi4Title" text="KPI 4" styleClass="muted-text"/>
+                <Label fx:id="kpi4Value" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="kpi5Title" text="KPI 5" styleClass="muted-text"/>
+                <Label fx:id="kpi5Value" text="0" styleClass="kpi-value"/>
+            </VBox>
+        </HBox>
+
+        <!-- Role-Specific Quick Actions -->
+        <HBox spacing="10" styleClass="card" alignment="CENTER_LEFT">
+            <Label text="Quick Actions:" styleClass="card-title"/>
+            <Button fx:id="quickAction1Btn" text="Action 1" onAction="#handleQuickAction1" styleClass="primary-button"/>
+            <Button fx:id="quickAction2Btn" text="Action 2" onAction="#handleQuickAction2" styleClass="secondary-button"/>
+            <Button fx:id="quickAction3Btn" text="Action 3" onAction="#handleQuickAction3" styleClass="secondary-button"/>
+            <Button fx:id="quickAction4Btn" text="Action 4" onAction="#handleQuickAction4" styleClass="secondary-button"/>
+            <Button fx:id="quickAction5Btn" text="Action 5" onAction="#handleQuickAction5" styleClass="secondary-button"/>
+        </HBox>
+
+        <!-- Student-Only Profile & Mark Details Preview -->
+        <HBox fx:id="studentPanelsBox" spacing="16">
+            <VBox styleClass="card" spacing="8" prefWidth="360">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="My Profile" styleClass="card-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Edit Profile" onAction="#handleOpenProfile" styleClass="secondary-button"/>
+                </HBox>
+                <Label fx:id="stuRollLabel" text="Roll No: -"/>
+                <Label fx:id="stuClassLabel" text="Class: -"/>
+                <Label fx:id="stuEmailLabel" text="Email: -"/>
+                <Label fx:id="stuPhoneLabel" text="Phone: -"/>
+                <Label fx:id="stuAddressLabel" text="Address: -" wrapText="true"/>
+                <Label fx:id="stuGuardianLabel" text="Guardian: -" styleClass="muted-text" wrapText="true"/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="My Mark Details" styleClass="card-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Full Report Card" onAction="#handleOpenMarks" styleClass="secondary-button"/>
+                </HBox>
+                <TableView fx:id="stuMarksTable" prefHeight="190">
+                    <columns>
+                        <TableColumn fx:id="stuMarkSubCol" text="Subject" prefWidth="220"/>
+                        <TableColumn fx:id="stuMarkScoreCol" text="Score" prefWidth="100"/>
+                        <TableColumn fx:id="stuMarkPctCol" text="%" prefWidth="70"/>
+                        <TableColumn fx:id="stuMarkGradeCol" text="Grade" prefWidth="70"/>
+                        <TableColumn fx:id="stuMarkGpaCol" text="GPA" prefWidth="70"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+
+        <!-- Charts Row -->
+        <HBox spacing="16">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                <Label text="Attendance Trend (%)" styleClass="card-title"/>
+                <LineChart fx:id="attendanceTrendChart" prefHeight="260" legendVisible="false">
+                    <xAxis><CategoryAxis label="Date"/></xAxis>
+                    <yAxis><NumberAxis label="Percentage" lowerBound="0" upperBound="100"/></yAxis>
+                </LineChart>
+            </VBox>
+            <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                <Label text="Grade Distribution" styleClass="card-title"/>
+                <PieChart fx:id="gradeDistributionChart" prefHeight="260"/>
+            </VBox>
+        </HBox>
+
+        <VBox styleClass="card">
+            <Label fx:id="barChartTitleLabel" text="Enrollment by Department" styleClass="card-title"/>
+            <BarChart fx:id="enrollmentBarChart" prefHeight="240" legendVisible="false">
+                <xAxis><CategoryAxis/></xAxis>
+                <yAxis><NumberAxis/></yAxis>
+            </BarChart>
+        </VBox>
+    </VBox>
+</ScrollPane>

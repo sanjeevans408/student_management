@@ -1,0 +1,25 @@
+# Secrets & local config
+config.properties
+*.env
+.env
+
+# Build artifacts
+target/
+*.jar
+!gradle-wrapper.jar
+
+# Logs
+logs/
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS files
+.DS_Store
+Thumbs.db
